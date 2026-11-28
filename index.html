@@ -679,7 +679,10 @@
                     .join('');
             } catch (error) {
                 console.error('Frontend Error:', error);
-                outputArea.textContent = `Failed to get answer: ${error.message}`;
+                const message = error instanceof TypeError
+                    ? 'Could not connect to the app server. Run "npm start" and open http://localhost:3000. GitHub Pages cannot run the API server.'
+                    : `Failed to get answer: ${error.message}`;
+                outputArea.textContent = message;
             } finally {
                 askButton.disabled = false;
                 loadingIndicator.style.display = 'none';

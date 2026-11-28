@@ -10,7 +10,7 @@ if (!apiKey) {
 }
 
 const ai = new GoogleGenAI({ apiKey });
-const pagePath = fileURLToPath(new URL("./Project/index.html", import.meta.url));
+const pagePath = fileURLToPath(new URL("./index.html", import.meta.url));
 const maxBodyBytes = 16 * 1024;
 const maxQuestionLength = 8_000;
 const rateLimitWindowMs = 60_000;
